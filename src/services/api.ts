@@ -13,7 +13,7 @@ interface ApiResponse<T> {
 
 const API_BASE = '/api';
 
-async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
+async function request<T, R extends ApiResponse<T> = ApiResponse<T>>(url: string, options: RequestInit = {}): Promise<T> {
   const response = await fetch(`${API_BASE}${url}`, {
     headers: {
       'Content-Type': 'application/json',
@@ -21,7 +21,7 @@ async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
     ...options,
   });
 
-  const result = (await response.json()) as ApiResponse<T>;
+  const result = (await response.json()) as R;
 
   if (!result.success) {
     throw new Error(result.error || 'Request failed');
@@ -30,18 +30,48 @@ async function request<T>(url: string, options: RequestInit = {}): Promise<T> {
   return result.data as T;
 }
 
+export interface MaterialReferencesResponse {
+  hasReferences: boolean;
+  references: ExperimentConfig[];
+}
+
+export interface CreateMaterialRequest {
+  id: string;
+  name: string;
+  diffusionCoefficient: number;
+  description?: string;
+  applicationScenario: string;
+  sourceRemark: string;
+}
+
+export interface MaterialApiResponse {
+  success: boolean;
+  data?: Material;
+  warning?: string;
+  error?: string;
+}
+
 export const materialsApi = {
   getAll: () => request<Material[]>('/materials'),
   get: (id: string) => request<Material>(`/materials/${id}`),
-  create: (material: Material) =>
-    request<Material>('/materials', {
+  getReferences: (id: string) => request<MaterialReferencesResponse>(`/materials/${id}/references`),
+  create: (material: CreateMaterialRequest) =>
+    request<Material, MaterialApiResponse>('/materials', {
       method: 'POST',
       body: JSON.stringify(material),
     }),
-  update: (id: string, material: Partial<Material>) =>
-    request<Material>(`/materials/${id}`, {
+  update: (id: string, material: Partial<CreateMaterialRequest>) =>
+    request<Material, MaterialApiResponse>(`/materials/${id}`, {
       method: 'PUT',
       body: JSON.stringify(material),
+    }),
+  disable: (id: string) =>
+    request<Material>(`/materials/${id}/disable`, {
+      method: 'POST',
+    }),
+  enable: (id: string) =>
+    request<Material>(`/materials/${id}/enable`, {
+      method: 'POST',
     }),
   delete: (id: string) =>
     request<void>(`/materials/${id}`, {

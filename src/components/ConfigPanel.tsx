@@ -128,11 +128,14 @@ export const ConfigPanel: React.FC = () => {
             onChange={(e) => setMaterialId(e.target.value)}
             className="w-full px-3 py-2 bg-slate-800 border border-slate-600 rounded-lg text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
           >
-            {materials.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.name} (α = {formatDiffusion(m.diffusionCoefficient)} m²/s)
-              </option>
-            ))}
+            {materials
+              .filter(m => m.status !== 'disabled')
+              .map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name} (α = {formatDiffusion(m.diffusionCoefficient)} m²/s)
+                  {m.status === 'pending' ? ' ⚠️ 待确认' : ''}
+                </option>
+              ))}
           </select>
           <div className="space-y-1">
             <div className="flex justify-between text-xs text-slate-400">
@@ -149,11 +152,34 @@ export const ConfigPanel: React.FC = () => {
               className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-purple-500"
             />
           </div>
-          {materials.find(m => m.id === materialId)?.description && (
-            <p className="text-xs text-slate-500 italic">
-              {materials.find(m => m.id === materialId)?.description}
-            </p>
-          )}
+          {(() => {
+            const material = materials.find(m => m.id === materialId);
+            if (!material) return null;
+            return (
+              <div className="space-y-2">
+                {material.status === 'pending' && (
+                  <div className="text-xs px-2 py-1 bg-yellow-500/20 text-yellow-400 rounded border border-yellow-500/30">
+                    ⚠️ 此材料扩散系数超出合理范围，待审核确认
+                  </div>
+                )}
+                {material.description && (
+                  <p className="text-xs text-slate-500 italic">
+                    {material.description}
+                  </p>
+                )}
+                {material.applicationScenario && (
+                  <p className="text-xs text-slate-400">
+                    <span className="text-slate-500">适用场景：</span>{material.applicationScenario}
+                  </p>
+                )}
+                {material.sourceRemark && (
+                  <p className="text-xs text-slate-400">
+                    <span className="text-slate-500">来源：</span>{material.sourceRemark}
+                  </p>
+                )}
+              </div>
+            );
+          })()}
         </div>
 
         <div className="space-y-3">

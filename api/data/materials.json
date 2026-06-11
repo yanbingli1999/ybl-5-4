@@ -2,31 +2,56 @@
   {
     "id": "copper",
     "name": "铜",
-    "diffusionCoefficient": 117e-6,
-    "description": "优良导热金属，常用于散热片"
+    "diffusionCoefficient": 0.000117,
+    "description": "优良导热金属，常用于散热片",
+    "applicationScenario": "电子设备散热、热交换器、散热器",
+    "sourceRemark": "标准工程材料数据库，参考GB/T 2059-2017",
+    "status": "approved",
+    "createdAt": 1717209600000,
+    "updatedAt": 1717209600000
   },
   {
     "id": "aluminum",
     "name": "铝",
-    "diffusionCoefficient": 97e-6,
-    "description": "轻质高导热材料"
+    "diffusionCoefficient": 0.000097,
+    "description": "轻质高导热材料",
+    "applicationScenario": "航空航天、汽车轻量化、散热外壳",
+    "sourceRemark": "铝合金材料手册，6061-T6合金",
+    "status": "approved",
+    "createdAt": 1717209600000,
+    "updatedAt": 1717209600000
   },
   {
     "id": "steel",
     "name": "钢",
-    "diffusionCoefficient": 14e-6,
-    "description": "结构用钢，导热中等"
+    "diffusionCoefficient": 0.000014,
+    "description": "结构用钢，导热中等",
+    "applicationScenario": "建筑结构、压力容器、工业管道",
+    "sourceRemark": "碳素结构钢，Q235系列",
+    "status": "approved",
+    "createdAt": 1717209600000,
+    "updatedAt": 1717209600000
   },
   {
     "id": "glass",
     "name": "玻璃",
-    "diffusionCoefficient": 0.34e-6,
-    "description": "绝热材料，导热缓慢"
+    "diffusionCoefficient": 0.00000034,
+    "description": "绝热材料，导热缓慢",
+    "applicationScenario": "建筑保温、实验仪器、太阳能电池",
+    "sourceRemark": "钠钙硅玻璃，普通窗玻璃",
+    "status": "approved",
+    "createdAt": 1717209600000,
+    "updatedAt": 1717209600000
   },
   {
     "id": "wood",
     "name": "木材",
-    "diffusionCoefficient": 0.08e-6,
-    "description": "良好的绝热材料"
+    "diffusionCoefficient": 0.00000008,
+    "description": "良好的绝热材料",
+    "applicationScenario": "建筑保温、家具制造、工艺品",
+    "sourceRemark": "常见硬木，橡木/松木平均值",
+    "status": "approved",
+    "createdAt": 1717209600000,
+    "updatedAt": 1717209600000
   }
 ]

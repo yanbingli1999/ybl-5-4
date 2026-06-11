@@ -148,7 +148,21 @@ export const useSimulationStore = create<SimulationState>((set, get) => ({
       });
     }
   },
-  setMaterials: (materials) => set({ materials }),
+  setMaterials: (materials) =>
+    set((state) => {
+      const currentMaterial = materials.find(m => m.id === state.materialId);
+      if (!currentMaterial || currentMaterial.status === 'disabled') {
+        const firstAvailable = materials.find(m => m.status !== 'disabled');
+        if (firstAvailable) {
+          return {
+            materials,
+            materialId: firstAvailable.id,
+            diffusionCoefficient: firstAvailable.diffusionCoefficient,
+          };
+        }
+      }
+      return { materials };
+    }),
   setDiffusionCoefficient: (alpha) => set({ diffusionCoefficient: alpha }),
   setInitialHeatSources: (sources) => set({ initialHeatSources: sources }),
   addHeatSource: (source) =>

@@ -1,8 +1,15 @@
+export type MaterialStatus = 'approved' | 'pending' | 'disabled';
+
 export interface Material {
   id: string;
   name: string;
   diffusionCoefficient: number;
   description: string;
+  applicationScenario: string;
+  sourceRemark: string;
+  status: MaterialStatus;
+  createdAt: number;
+  updatedAt: number;
 }
 
 export interface GridConfig {
