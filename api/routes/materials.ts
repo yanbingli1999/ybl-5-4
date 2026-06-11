@@ -185,6 +185,32 @@ router.post('/:id/disable', async (req: Request, res: Response) => {
   }
 });
 
+router.post('/:id/approve', async (req: Request, res: Response) => {
+  try {
+    const materials = await fileService.readJsonFile<Material[]>(MATERIALS_FILE) || [];
+    const index = materials.findIndex(m => m.id === req.params.id);
+
+    if (index === -1) {
+      return res.status(404).json({ success: false, error: 'Material not found' });
+    }
+
+    if (materials[index].status !== 'pending') {
+      return res.status(400).json({ success: false, error: '材料不处于待确认状态' });
+    }
+
+    materials[index] = {
+      ...materials[index],
+      status: 'approved',
+      updatedAt: Date.now(),
+    };
+
+    await fileService.writeJsonFile(MATERIALS_FILE, materials);
+    res.json({ success: true, data: materials[index] });
+  } catch {
+    res.status(500).json({ success: false, error: 'Failed to approve material' });
+  }
+});
+
 router.post('/:id/enable', async (req: Request, res: Response) => {
   try {
     const materials = await fileService.readJsonFile<Material[]>(MATERIALS_FILE) || [];

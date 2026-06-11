@@ -65,6 +65,10 @@ export const materialsApi = {
       method: 'PUT',
       body: JSON.stringify(material),
     }),
+  approve: (id: string) =>
+    request<Material>(`/materials/${id}/approve`, {
+      method: 'POST',
+    }),
   disable: (id: string) =>
     request<Material>(`/materials/${id}/disable`, {
       method: 'POST',
